@@ -1,0 +1,5 @@
+{
+  "name": "LogiTrack AI",
+  "description": "Automated logistics tracking system for shipments from China to Uluchat using Gemini AI for data entry.",
+  "requestFramePermissions": []
+}
