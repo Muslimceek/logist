@@ -1,11 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { Truck, Package, Activity, FileText, Box, Plus } from 'lucide-react';
+import { Truck, Package, Activity, Box, Plus } from 'lucide-react';
 import { Shipment, ShipmentStatus, ShipmentFormData } from './types';
 import { INITIAL_SHIPMENTS } from './constants';
 import { INVENTORY_DATA } from './inventory-data';
 import { ShipmentTable } from './components/ShipmentTable';
 import { StatsCard } from './components/StatsCard';
-import { AIImporter } from './components/AIImporter';
 import { InventoryTable } from './components/InventoryTable';
 import { AddShipmentForm } from './components/AddShipmentForm';
 import { EditShipmentForm } from './components/EditShipmentForm';
@@ -34,7 +33,6 @@ const DashboardContent: React.FC = () => {
     return saved ? JSON.parse(saved) : INITIAL_SHIPMENTS;
   });
 
-  const [showAIModal, setShowAIModal] = useState(false);
   const [showAddShipmentModal, setShowAddShipmentModal] = useState(false);
   const [showImageImporter, setShowImageImporter] = useState(false);
   const [editingShipment, setEditingShipment] = useState<Shipment | null>(null);
@@ -148,15 +146,6 @@ const DashboardContent: React.FC = () => {
                 EN
               </button>
             </div>
-            {/* 
-            <button
-              onClick={() => setShowAIModal(true)}
-              className="flex items-center gap-2 bg-gradient-to-r from-indigo-600 to-purple-600 text-white px-4 py-2 rounded-lg shadow-md hover:shadow-lg transition-all text-sm font-medium"
-            >
-              <FileText className="w-4 h-4" />
-              AI Import
-            </button>
-            */}
           </div>
         </div>
       </header>
@@ -298,14 +287,6 @@ const DashboardContent: React.FC = () => {
         )}
 
       </main>
-
-      {/* AI Modal */}
-      {showAIModal && (
-        <AIImporter
-          onClose={() => setShowAIModal(false)}
-          onImport={handleAIImport}
-        />
-      )}
 
       {/* Add Shipment Modal */}
       {showAddShipmentModal && (
